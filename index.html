@@ -25,7 +25,7 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{font:400 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--soft);overflow-x:clip}
 h1,h2,h3,.num{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
 h2{font-size:clamp(1.9rem,6vw,3rem);margin-bottom:14px}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .w{width:min(1140px,100% - 32px);margin:auto}
 section{padding:72px 0}
@@ -58,7 +58,7 @@ nav .btn{justify-content:center}
 .tape div{display:inline-block;animation:run 30s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.card>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 65%}
 .card div{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card ul{padding-left:18px;flex:1}
 .tag{align-self:flex-start;background:#E0F2FE;color:var(--acch);font-weight:700;font-size:.85rem;border-radius:99px;padding:4px 12px}
@@ -76,7 +76,7 @@ td b{display:block;color:var(--glow);font:700 1.2rem 'Space Grotesk',sans-serif}
 .chips .on,.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .gal figure{position:relative;border-radius:16px;overflow:hidden}
-.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 65%}
 .gal figcaption{position:absolute;inset:auto 0 0;padding:28px 10px 8px;background:linear-gradient(transparent,#0F172Ae6);color:#fff;font-size:.8rem;font-weight:600}
 [hidden]{display:none!important}
 form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -99,6 +99,8 @@ footer{background:var(--ink);color:#CBD5E1;padding:40px 0 110px}
 footer a{display:inline-flex;min-height:48px;align-items:center;margin-right:18px}
 .float{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:8px}
 .float .wa{background:#15803D}
+.float .btn{padding:8px 16px;font-size:.9rem;transition:opacity .2s}.float.off{opacity:0;visibility:hidden}
+@media(min-width:600px){.g3{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:860px){.g2{grid-template-columns:1.3fr 1fr;align-items:center}.g3{grid-template-columns:repeat(3,1fr)}.gal{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:859px){.js #burger{display:block}.js nav{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);padding:12px 20px 20px;flex-direction:column;align-items:stretch;gap:4px}.js nav.open-menu{display:flex}html:not(.js) .nav{flex-wrap:wrap}html:not(.js) nav{flex-wrap:wrap;gap:12px;font-size:.85rem}}
 @media(hover:hover){.btn:hover{background:var(--acch);color:#fff}.card{transition:transform .25s}.card:hover{transform:translateY(-6px)}}
@@ -228,6 +230,9 @@ $('#q').addEventListener('input',update);$('#q').onsubmit=e=>e.preventDefault();
 $('#send').onclick=e=>{if(!['f1','f2','f3'].every(k=>val(k).length)){e.preventDefault();$('#err').textContent='Elegí una opción en los pasos 1, 2 y 3.'}};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#copy').textContent='Mensaje copiado'}catch(e){$('#err').textContent='No se pudo copiar. Seleccioná el texto de arriba.'}};
 $$('[data-s]').forEach(a=>a.addEventListener('click',()=>{const i=$(`[name=f2][value="${a.dataset.s}"]`);i.checked=true;update()}));
+
+/* Ocultar botones flotantes mientras se usa el cotizador */
+if(window.IntersectionObserver)new IntersectionObserver(([x])=>$('.float').classList.toggle('off',x.isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe($('#cotizar'));
 
 /* Abierto / cerrado, hora de Argentina */
 const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
